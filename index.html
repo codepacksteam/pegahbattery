@@ -1,0 +1,1231 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>پروپوزال تحول دیجیتال — پگاه باتری | تیم Code Packs</title>
+
+    <style>
+        @font-face {
+            font-family: 'Vazirmatn';
+            src: url('https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/fonts/webfonts/Vazirmatn-Regular.woff2') format('woff2');
+            font-weight: 400;
+        }
+        @font-face {
+            font-family: 'Vazirmatn';
+            src: url('https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/fonts/webfonts/Vazirmatn-Bold.woff2') format('woff2');
+            font-weight: 700;
+        }
+        @font-face {
+            font-family: 'Vazirmatn';
+            src: url('https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/fonts/webfonts/Vazirmatn-ExtraBold.woff2') format('woff2');
+            font-weight: 900;
+        }
+
+        :root {
+            --primary: #0A2540;
+            --primary-light: #1A3A5C;
+            --primary-dark: #061220;
+            --accent: #C9A86C;
+            --accent-light: #DDBE8A;
+            --accent-dark: #B8924A;
+            --gold-grad: linear-gradient(135deg, #C9A86C, #E8D5A3);
+            --bg: #F7F5F0;
+            --surface: rgba(255, 255, 255, 0.7);
+            --surface-solid: #FFFFFF;
+            --text: #1A1A2E;
+            --text-secondary: #3D3D5C;
+            --text-muted: #7A7A9A;
+            --border: rgba(200, 190, 180, 0.25);
+            --radius: 24px;
+            --radius-sm: 14px;
+            --shadow: 0 4px 24px rgba(10, 37, 64, 0.06);
+            --shadow-lg: 0 16px 56px rgba(10, 37, 64, 0.10);
+            --shadow-xl: 0 24px 80px rgba(10, 37, 64, 0.14);
+            --glass-bg: rgba(255, 255, 255, 0.55);
+            --glass-border: rgba(255, 255, 255, 0.3);
+            --transition: 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        [data-theme="dark"] {
+            --bg: #0F0F1A;
+            --surface: rgba(26, 26, 46, 0.7);
+            --surface-solid: #1A1A2E;
+            --text: #E8E8F0;
+            --text-secondary: #B8B8D0;
+            --text-muted: #7A7A9A;
+            --border: rgba(60, 60, 80, 0.35);
+            --shadow: 0 4px 24px rgba(0, 0, 0, 0.3);
+            --shadow-lg: 0 16px 56px rgba(0, 0, 0, 0.4);
+            --shadow-xl: 0 24px 80px rgba(0, 0, 0, 0.5);
+            --glass-bg: rgba(26, 26, 46, 0.6);
+            --glass-border: rgba(60, 60, 80, 0.3);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        html {
+            scroll-behavior: smooth;
+        }
+        body {
+            font-family: 'Vazirmatn', 'Segoe UI', Tahoma, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.9;
+            font-size: 15px;
+            transition: background var(--transition), color var(--transition);
+            overflow-x: hidden;
+        }
+        .container {
+            max-width: 1120px;
+            margin: 0 auto;
+            padding: 0 28px;
+        }
+
+        #progress-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 3px;
+            background: var(--gold-grad);
+            z-index: 9998;
+            width: 0%;
+            transition: width 0.1s linear;
+        }
+
+        .sidebar {
+            position: fixed;
+            right: 24px;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 999;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            padding: 14px 10px;
+            border-radius: 50px;
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            box-shadow: var(--shadow-lg);
+            transition: background var(--transition), border var(--transition);
+        }
+        [data-theme="dark"] .sidebar {
+            background: rgba(26, 26, 46, 0.7);
+            border: 1px solid rgba(60, 60, 80, 0.4);
+        }
+        .sidebar a {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: var(--text-muted);
+            transition: var(--transition);
+            display: block;
+            position: relative;
+            opacity: 0.3;
+            text-decoration: none;
+        }
+        .sidebar a:hover,
+        .sidebar a.active {
+            background: var(--accent);
+            opacity: 1;
+            transform: scale(1.3);
+        }
+        .sidebar a .tooltip {
+            position: absolute;
+            right: 22px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: var(--surface-solid);
+            color: var(--text);
+            padding: 2px 12px;
+            border-radius: 8px;
+            font-size: 10px;
+            white-space: nowrap;
+            opacity: 0;
+            pointer-events: none;
+            transition: var(--transition);
+            box-shadow: var(--shadow);
+        }
+        .sidebar a:hover .tooltip {
+            opacity: 1;
+        }
+
+        .theme-toggle {
+            position: fixed;
+            top: 24px;
+            left: 28px;
+            z-index: 9999;
+            background: var(--surface-solid);
+            border: 1px solid var(--border);
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 24px;
+            box-shadow: var(--shadow-lg);
+            transition: var(--transition);
+            color: var(--text);
+        }
+        .theme-toggle:hover {
+            transform: scale(1.06);
+            box-shadow: var(--shadow-xl);
+        }
+        [data-theme="dark"] .theme-toggle {
+            background: var(--surface-solid);
+            border-color: var(--border);
+        }
+
+        .floating-actions {
+            position: fixed;
+            bottom: 32px;
+            left: 28px;
+            z-index: 999;
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            background: var(--surface-solid);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            padding: 10px 16px;
+            border-radius: 60px;
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow-lg);
+            transition: background var(--transition), border var(--transition);
+        }
+        .floating-actions a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 22px;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: var(--bg);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+            border: none;
+            cursor: pointer;
+        }
+        .floating-actions a:hover {
+            color: var(--accent);
+            transform: scale(1.08);
+            background: var(--surface);
+        }
+        [data-theme="dark"] .floating-actions a {
+            background: var(--surface);
+            color: var(--text-secondary);
+        }
+        [data-theme="dark"] .floating-actions a:hover {
+            color: var(--accent-light);
+            background: rgba(255, 255, 255, 0.06);
+        }
+
+        .section {
+            background: var(--glass-bg);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--radius);
+            padding: 44px 48px;
+            margin-bottom: 32px;
+            box-shadow: var(--shadow);
+            transition: background var(--transition), border var(--transition), opacity 0.7s ease, transform 0.7s ease;
+            opacity: 0;
+            transform: translateY(40px);
+        }
+        .section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .section h2 {
+            font-size: 28px;
+            font-weight: 900;
+            color: var(--primary);
+            margin-bottom: 24px;
+            padding-bottom: 14px;
+            border-bottom: 3px solid var(--accent);
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            letter-spacing: -0.5px;
+        }
+        .section h2 .icon {
+            width: 48px;
+            height: 48px;
+            background: var(--gold-grad);
+            color: var(--primary-dark);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            flex-shrink: 0;
+            font-weight: 900;
+        }
+        .section h3 {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--primary);
+            margin: 28px 0 14px;
+            letter-spacing: 0.3px;
+        }
+        .section h4 {
+            font-size: 17px;
+            font-weight: 700;
+            color: var(--primary);
+            margin: 20px 0 10px;
+            letter-spacing: 0.2px;
+        }
+        .section p {
+            margin-bottom: 14px;
+            color: var(--text-secondary);
+            line-height: 1.9;
+        }
+        .section ul,
+        .section ol {
+            margin: 10px 0 18px 28px;
+            color: var(--text-secondary);
+        }
+        .section li {
+            margin-bottom: 8px;
+            line-height: 1.8;
+        }
+
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+            margin: 20px 0;
+        }
+        .card {
+            background: var(--surface-solid);
+            border-radius: var(--radius-sm);
+            padding: 22px 20px;
+            border: 1px solid var(--border);
+            transition: var(--transition);
+            box-shadow: var(--shadow);
+        }
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-lg);
+        }
+        .card .card-title {
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 16px;
+        }
+        .card p {
+            font-size: 14px;
+            color: var(--text-secondary);
+            line-height: 1.7;
+            margin-bottom: 0;
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+            margin: 20px 0;
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--border);
+            background: var(--surface-solid);
+            box-shadow: var(--shadow);
+            transition: background var(--transition), border var(--transition);
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 13px;
+        }
+        th {
+            background: var(--primary);
+            color: white;
+            padding: 14px 20px;
+            text-align: right;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+        td {
+            padding: 12px 20px;
+            border-bottom: 1px solid var(--border);
+            color: var(--text-secondary);
+        }
+        tr:last-child td {
+            border-bottom: none;
+        }
+        tr:nth-child(even) {
+            background: rgba(247, 245, 240, 0.5);
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        .badge-green {
+            background: #E8F5E9;
+            color: #2E7D32;
+        }
+        .badge-blue {
+            background: #E3F2FD;
+            color: #1565C0;
+        }
+        .badge-orange {
+            background: #FFF3E0;
+            color: #E65100;
+        }
+        .badge-purple {
+            background: #F3E5F5;
+            color: #6A1B9A;
+        }
+        .badge-red {
+            background: #FFEBEE;
+            color: #C62828;
+        }
+        .feature-tag {
+            display: inline-block;
+            background: var(--gold-grad);
+            color: var(--primary-dark);
+            padding: 3px 14px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 700;
+            margin-left: 6px;
+        }
+        .highlight {
+            background: linear-gradient(135deg, rgba(10, 37, 64, 0.04), rgba(201, 168, 108, 0.06));
+            border-right: 4px solid var(--accent);
+            padding: 20px 28px;
+            border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+            margin: 20px 0;
+            transition: background var(--transition);
+        }
+        [data-theme="dark"] .highlight {
+            background: linear-gradient(135deg, rgba(201, 168, 108, 0.08), rgba(201, 168, 108, 0.02));
+        }
+        .highlight p {
+            margin-bottom: 0;
+        }
+        .highlight strong {
+            color: var(--primary);
+        }
+
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 24px;
+            margin: 24px 0;
+        }
+        .team-card {
+            background: var(--surface-solid);
+            border-radius: var(--radius);
+            padding: 28px 22px 26px;
+            border: 1px solid var(--border);
+            text-align: center;
+            transition: var(--transition);
+            box-shadow: var(--shadow);
+            position: relative;
+        }
+        .team-card::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 40px;
+            height: 3px;
+            background: var(--gold-grad);
+            border-radius: 3px;
+            opacity: 0;
+            transition: var(--transition);
+        }
+        .team-card:hover::after {
+            opacity: 1;
+            width: 60px;
+        }
+        .team-card:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-lg);
+        }
+        .team-card .avatar {
+            font-size: 48px;
+            margin-bottom: 10px;
+        }
+        .team-card .name {
+            font-weight: 700;
+            font-size: 17px;
+            color: var(--primary);
+            letter-spacing: 0.3px;
+        }
+        .team-card .role {
+            font-size: 13px;
+            color: var(--accent);
+            font-weight: 600;
+            margin: 4px 0 10px;
+            letter-spacing: 0.5px;
+        }
+        .team-card .desc {
+            font-size: 13px;
+            color: var(--text-secondary);
+            line-height: 1.7;
+        }
+
+        .hero {
+            background: linear-gradient(145deg, var(--primary-dark) 0%, var(--primary) 60%, var(--primary-light) 100%);
+            color: white;
+            padding: 100px 0 80px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            border-bottom: 4px solid var(--accent);
+        }
+        .hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background:
+                radial-gradient(ellipse at 20% 50%, rgba(201, 168, 108, 0.12) 0%, transparent 60%),
+                radial-gradient(ellipse at 80% 50%, rgba(201, 168, 108, 0.08) 0%, transparent 50%);
+        }
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--gold-grad);
+        }
+        .hero h1 {
+            font-size: 48px;
+            font-weight: 900;
+            position: relative;
+            letter-spacing: -1px;
+            line-height: 1.2;
+        }
+        .hero h1 span {
+            background: var(--gold-grad);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .hero .subtitle {
+            font-size: 20px;
+            opacity: 0.85;
+            position: relative;
+            margin-top: 8px;
+            font-weight: 300;
+            letter-spacing: 0.5px;
+        }
+        .hero .badge-main {
+            display: inline-block;
+            background: var(--gold-grad);
+            color: var(--primary-dark);
+            padding: 10px 36px;
+            border-radius: 60px;
+            font-size: 15px;
+            font-weight: 700;
+            margin-top: 24px;
+            position: relative;
+            box-shadow: 0 4px 28px rgba(201, 168, 108, 0.25);
+            letter-spacing: 0.5px;
+        }
+
+        .toc {
+            background: var(--surface-solid);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 36px 40px;
+            margin: -48px auto 44px;
+            box-shadow: var(--shadow-xl);
+            position: relative;
+            z-index: 10;
+            transition: background var(--transition), border var(--transition);
+        }
+        .toc h2 {
+            font-size: 18px;
+            color: var(--primary);
+            margin-bottom: 18px;
+            border-bottom: 2px solid var(--accent);
+            padding-bottom: 10px;
+            display: inline-block;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+        .toc-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 6px;
+        }
+        .toc a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            padding: 6px 14px;
+            border-radius: var(--radius-sm);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: var(--transition);
+            font-size: 14px;
+        }
+        .toc a:hover {
+            background: var(--bg);
+            color: var(--primary);
+        }
+        .toc a .num {
+            display: inline-flex;
+            width: 28px;
+            height: 28px;
+            background: var(--gold-grad);
+            color: var(--primary-dark);
+            border-radius: 50%;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            flex-shrink: 0;
+            font-weight: 700;
+        }
+
+        .final-cta {
+            text-align: center;
+            padding: 64px 28px;
+            background: linear-gradient(145deg, var(--primary-dark), var(--primary));
+            border-radius: var(--radius);
+            color: white;
+            margin: 48px 0;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(201, 168, 108, 0.15);
+        }
+        .final-cta::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(ellipse at 70% 30%, rgba(201, 168, 108, 0.12) 0%, transparent 60%);
+        }
+        .final-cta h2 {
+            font-size: 40px;
+            font-weight: 900;
+            position: relative;
+            letter-spacing: -1px;
+            line-height: 1.3;
+        }
+        .final-cta h2 span {
+            background: var(--gold-grad);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .final-cta p {
+            opacity: 0.85;
+            margin: 14px 0 28px;
+            font-size: 19px;
+            position: relative;
+            font-weight: 300;
+            line-height: 1.8;
+        }
+        .final-cta .btn-start {
+            display: inline-block;
+            background: var(--gold-grad);
+            color: var(--primary-dark);
+            padding: 18px 60px;
+            border-radius: 60px;
+            font-weight: 700;
+            font-size: 18px;
+            border: none;
+            text-decoration: none;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: 0 8px 36px rgba(201, 168, 108, 0.3);
+            position: relative;
+            letter-spacing: 0.5px;
+        }
+        .final-cta .btn-start:hover {
+            transform: scale(1.04);
+            box-shadow: 0 12px 48px rgba(201, 168, 108, 0.45);
+        }
+
+        .footer {
+            text-align: center;
+            padding: 36px 0;
+            color: var(--text-muted);
+            font-size: 13px;
+            border-top: 1px solid var(--border);
+            margin-top: 48px;
+            transition: border var(--transition);
+        }
+        .footer .brand {
+            font-weight: 700;
+            color: var(--primary);
+            letter-spacing: 0.5px;
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 32px;
+            }
+            .hero .subtitle {
+                font-size: 16px;
+            }
+            .section {
+                padding: 28px 20px;
+            }
+            .section h2 {
+                font-size: 22px;
+            }
+            .section h2 .icon {
+                width: 40px;
+                height: 40px;
+                font-size: 18px;
+            }
+            .sidebar {
+                right: 10px;
+                padding: 10px 6px;
+            }
+            .sidebar a {
+                width: 8px;
+                height: 8px;
+            }
+            .team-grid {
+                grid-template-columns: 1fr;
+            }
+            .final-cta h2 {
+                font-size: 28px;
+            }
+            .toc {
+                padding: 24px 18px;
+            }
+            .toc-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+            .theme-toggle {
+                top: 16px;
+                left: 16px;
+                width: 42px;
+                height: 42px;
+                font-size: 18px;
+            }
+            .floating-actions {
+                left: 12px;
+                bottom: 16px;
+                padding: 6px 10px;
+                gap: 4px;
+            }
+            .floating-actions a {
+                width: 36px;
+                height: 36px;
+                font-size: 16px;
+            }
+        }
+
+        @media print {
+            .sidebar,
+            #progress-bar,
+            .theme-toggle,
+            .floating-actions {
+                display: none !important;
+            }
+            .section {
+                opacity: 1 !important;
+                transform: none !important;
+                background: white !important;
+                border: 1px solid #ddd !important;
+                box-shadow: none !important;
+            }
+            .hero {
+                background: #0A2540 !important;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+            .final-cta {
+                background: #0A2540 !important;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="progress-bar"></div>
+
+    <button class="theme-toggle" id="themeToggle" aria-label="تغییر تم">🌙</button>
+
+    <div class="floating-actions">
+        <a href="https://wa.me/989196509802" target="_blank" title="واتساپ">💬</a>
+        <a href="tel:+989196509502" title="تماس">📞</a>
+        <a href="#" onclick="shareLink(); return false;" title="اشتراک‌گذاری لینک">✉️</a>
+        <a href="#" onclick="window.print(); return false;" title="دانلود PDF">📄</a>
+    </div>
+
+    <nav class="sidebar" id="sidebar">
+        <a href="#s0"><span class="tooltip">چشم‌انداز</span></a>
+        <a href="#s1"><span class="tooltip">فاز ۱</span></a>
+        <a href="#s2"><span class="tooltip">فاز ۲</span></a>
+        <a href="#s3"><span class="tooltip">فاز ۳</span></a>
+        <a href="#s4"><span class="tooltip">فاز ۴</span></a>
+        <a href="#s5"><span class="tooltip">فاز ۵</span></a>
+        <a href="#s6"><span class="tooltip">فاز ۶</span></a>
+        <a href="#s7"><span class="tooltip">جمع‌بندی</span></a>
+    </nav>
+
+    <div class="hero">
+        <div class="container">
+            <h1>پروپوزال تحول دیجیتال جامع</h1>
+            <div class="subtitle">شرکت پگاه باتری — ایجاد اکوسیستم هوشمند دیجیتال از زیرساخت تا رشد مستمر</div>
+            <div class="badge-main">تیم Code Packs | تیر ۱۴۰۵</div>
+        </div>
+    </div>
+
+    <div class="container">
+
+        <div class="toc">
+            <h2>فهرست مطالب</h2>
+            <div class="toc-grid">
+                <a href="#s0"><span class="num">۰</span> چشم‌انداز و رویکرد</a>
+                <a href="#s1"><span class="num">۱</span> توسعه اکوسیستم دیجیتال برند</a>
+                <a href="#s2"><span class="num">۲</span> توسعه شبکه نمایندگان و اتوماسیون</a>
+                <a href="#s3"><span class="num">۳</span> مرکز تولید محتوای هوشمند برند</a>
+                <a href="#s4"><span class="num">۴</span> توسعه اکوسیستم رسانه‌های دیجیتال</a>
+                <a href="#s5"><span class="num">۵</span> استراتژی دیجیتال مارکتینگ و رشد</a>
+                <a href="#s6"><span class="num">۶</span> تحلیل داده و داشبورد مدیریتی</a>
+                <a href="#s7"><span class="num">۷</span> جمع‌بندی و پیشنهاد همکاری</a>
+            </div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- SECTION 0: چشم‌انداز و رویکرد                                 -->
+        <!-- ============================================================ -->
+        <div class="section" id="s0">
+            <h2><span class="icon">۰</span> چشم‌انداز و رویکرد</h2>
+            <p><strong>ما برای پگاه باتری صرفاً محتوا تولید نمی‌کنیم؛ بلکه یک سیستم رشد مستمر، داده‌محور و قابل اندازه‌گیری برای افزایش آگاهی از برند، توسعه شبکه نمایندگان و رشد فروش طراحی و اجرا می‌کنیم.</strong></p>
+            <p>پگاه باتری با بیش از یک دهه تجربه، لیسانس معتبر IBC ایتالیا و ظرفیت تولید ۲ میلیون دستگاه باتری در سال، یکی از بازیگران اصلی صنعت باتری کشور است. اما در فضای دیجیتال، پتانسیل واقعی این برند هنوز شکوفا نشده است. پروپوزال پیش رو، یک نقشه‌راه جامع ۶ فازی برای تحول دیجیتال کامل پگاه باتری است که از طراحی زیرساخت تا رشد مستمر برند را پوشش می‌دهد.</p>
+            <div class="highlight">
+                <p><strong>چشم‌انداز نهایی:</strong> تبدیل پگاه باتری به <strong>مرجع دیجیتال صنعت باتری در ایران</strong> — با اکوسیستمی هوشمند که مشتریان، نمایندگان و تیم مدیریت را به‌صورت یکپارچه به هم متصل می‌کند.</p>
+            </div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- SECTION 1: فاز اول — توسعه اکوسیستم دیجیتال برند              -->
+        <!-- ============================================================ -->
+        <div class="section" id="s1">
+            <h2><span class="icon">۱</span> فاز اول: توسعه اکوسیستم دیجیتال برند</h2>
+            <p>این فاز <strong>فقط طراحی سایت نیست</strong>. بلکه ایجاد زیرساخت کامل برند است. سایت پگاه باتری باید از یک صفحه معرفی ساده، به یک <strong>ابزار فروش، جذب مشتری و مدیریت ارتباط با کاربران</strong> تبدیل شود.</p>
+
+            <h3>خدمات این فاز</h3>
+            <div class="card-grid">
+                <div class="card"><div class="card-title">🛒 طراحی و توسعه فروشگاه آنلاین</div><p>ساخت فروشگاهی حرفه‌ای برای ارائه محصولات با قابلیت خرید مستقیم برای مشتریان و سفارش عمده برای نمایندگان</p></div>
+                <div class="card"><div class="card-title">🎨 توسعه و بازطراحی کامل سایت</div><p>بازطراحی کامل سایت با رویکرد مدرن، متناسب با هویت برند پگاه باتری و استانداردهای روز دنیا</p></div>
+                <div class="card"><div class="card-title">📱 طراحی UI/UX اختصاصی</div><p>طراحی رابط کاربری و تجربه کاربری متناسب با مخاطبان صنعتی، مهندسان و مدیران خرید</p></div>
+                <div class="card"><div class="card-title">🤖 سیستم انتخاب هوشمند باتری</div><p>ابزاری هوشمند که بر اساس نوع خودرو، آمپر موردنیاز و سایر مشخصات، بهترین باتری را پیشنهاد می‌دهد</p></div>
+                <div class="card"><div class="card-title">👤 پنل مشتریان</div><p>پنل اختصاصی برای مشتریان جهت مشاهده تاریخچه خرید، ثبت درخواست، پیگیری سفارش و دریافت خدمات پس از فروش</p></div>
+                <div class="card"><div class="card-title">⚖️ سیستم مقایسه محصولات</div><p>ابزار مقایسه تخصصی باتری‌ها بر اساس آمپر، تیپ، قیمت، گارانتی و مشخصات فنی</p></div>
+                <div class="card"><div class="card-title">📄 توسعه صفحات محصولات</div><p>ایجاد صفحات اختصاصی و کامل برای هر محصول با مشخصات فنی، تصاویر، کاتالوگ و نظرات کاربران</p></div>
+                <div class="card"><div class="card-title">⚡ بهینه‌سازی سرعت و امنیت</div><p>بهینه‌سازی سرعت بارگذاری، پیاده‌سازی گواهی SSL، امنیت بالا و محافظت در برابر حملات سایبری</p></div>
+                <div class="card"><div class="card-title">🔧 پشتیبانی دائمی</div><p>پشتیبانی فنی مستمر، بروزرسانی‌های منظم و رفع مشکلات احتمالی در طول مدت همکاری</p></div>
+            </div>
+            <div class="highlight">
+                <p><strong>خروجی این فاز:</strong> یک سایت فروشگاهی کامل، هوشمند و امن که علاوه بر معرفی برند، به‌عنوان کانال اصلی فروش و جذب مشتری عمل می‌کند.</p>
+            </div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- SECTION 2: فاز دوم — توسعه شبکه نمایندگان                    -->
+        <!-- ============================================================ -->
+        <div class="section" id="s2">
+            <h2><span class="icon">۲</span> فاز دوم: توسعه شبکه نمایندگان و اتوماسیون جذب نمایندگی</h2>
+            <p>ما یک سامانه هوشمند و کاملاً خودکار برای جذب، ارزیابی و رتبه‌بندی نمایندگان طراحی می‌کنیم.</p>
+
+            <h3>سامانه جذب نمایندگان</h3>
+            <div class="card-grid">
+                <div class="card"><div class="card-title">📝 فرم‌های هوشمند</div><p>فرم‌های پویا که اطلاعات کامل متقاضی را دریافت می‌کنند</p></div>
+                <div class="card"><div class="card-title">📄 دریافت اطلاعات</div><p>دریافت مدارک، سوابق و اطلاعات هویتی متقاضی</p></div>
+                <div class="card"><div class="card-title">🔍 بررسی مدارک</div><p>بررسی خودکار مدارک و احراز هویت اولیه</p></div>
+                <div class="card"><div class="card-title">✅ اعتبارسنجی</div><p>اعتبارسنجی اطلاعات با منابع معتبر</p></div>
+                <div class="card"><div class="card-title">⭐ امتیازدهی</div><p>اختصاص امتیاز به متقاضی بر اساس معیارهای تعریف‌شده</p></div>
+                <div class="card"><div class="card-title">📊 رتبه‌بندی</div><p>رتبه‌بندی متقاضیان و نمایش در لیست اولویت‌بندی‌شده</p></div>
+                <div class="card"><div class="card-title">🧠 تحلیل هوشمند</div><p>تحلیل عمیق داده‌ها با هوش مصنوعی</p></div>
+                <div class="card"><div class="card-title">📋 ارائه گزارش به مدیریت</div><p>گزارش‌های تحلیلی دقیق برای تصمیم‌گیری مدیریت</p></div>
+            </div>
+
+            <h3>هوش مصنوعی تحلیل نمایندگان</h3>
+            <p>هوش مصنوعی اطلاعات متقاضی را تحلیل می‌کند و به هر متقاضی یک <strong>امتیاز اعتبار (Dealer Score)</strong> اختصاص می‌دهد.</p>
+
+            <h4>معیارهای تحلیل هوشمند</h4>
+            <ul>
+                <li><strong>سابقه فعالیت:</strong> سابقه کاری و تجربه در حوزه فروش و بازرگانی</li>
+                <li><strong>موقعیت جغرافیایی:</strong> موقعیت مکانی و پوشش منطقه‌ای</li>
+                <li><strong>سرمایه:</strong> توان مالی و سرمایه‌گذاری اولیه</li>
+                <li><strong>تعداد نیرو:</strong> نیروی انسانی موجود و توان جذب نیروی جدید</li>
+                <li><strong>بازار هدف:</strong> شناخت بازار هدف و مشتریان بالقوه</li>
+                <li><strong>سابقه فروش:</strong> عملکرد فروش در گذشته</li>
+                <li><strong>اعتبار:</strong> سابقه اعتباری و خوش‌حسابی</li>
+                <li><strong>ظرفیت رشد:</strong> پتانسیل رشد و توسعه در آینده</li>
+            </ul>
+
+            <div class="highlight">
+                <p><strong>خروجی تحلیل هوشمند:</strong> امتیاز ۹۳ از ۱۰۰ — پیشنهاد: <strong>مناسب برای نمایندگی رسمی</strong> · یا <strong>نیاز به بررسی بیشتر</strong> · یا <strong>رد درخواست</strong></p>
+            </div>
+
+            <h3>اتوماسیون کامل جذب نمایندگان</h3>
+            <p>تمام فرآیند جذب نمایندگان <strong>بدون دخالت دستی</strong> انجام می‌شود. از ثبت درخواست تا امتیازدهی و ارائه گزارش نهایی به مدیریت.</p>
+
+            <h3>آینده پروژه</h3>
+            <p>در نسخه دوم پروژه، <strong>پنل اختصاصی عمده‌فروشان و نمایندگان</strong> طراحی می‌شود که نمایندگان بتوانند:</p>
+            <ul>
+                <li>سفارش ثبت کنند</li>
+                <li>موجودی محصولات را ببینند</li>
+                <li>گزارش فروش ماهانه دریافت کنند</li>
+                <li>کاتالوگ دانلود کنند</li>
+                <li>قیمت‌های همکاری را مشاهده کنند</li>
+                <li>خدمات گارانتی ثبت کنند</li>
+            </ul>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- SECTION 3: فاز سوم — مرکز تولید محتوای هوشمند برند           -->
+        <!-- ============================================================ -->
+        <div class="section" id="s3">
+            <h2><span class="icon">۳</span> فاز سوم: مرکز تولید محتوای هوشمند برند</h2>
+            <p>این بخش یک <strong>کارخانه تولید محتوای دیجیتال</strong> است که با استفاده از پیشرفته‌ترین ابزارهای هوش مصنوعی، محتوایی منحصربه‌فرد و با کیفیت تولید می‌کند.</p>
+
+            <h3>خدمات این فاز</h3>
+
+            <h4>تصاویر و ویدئوهای تبلیغاتی</h4>
+            <ul>
+                <li>تولید تصاویر تبلیغاتی کاملاً اختصاصی بدون استفاده از تصاویر تکراری</li>
+                <li>تولید ویدئوهای معرفی محصولات، معرفی کارخانه و تبلیغات</li>
+                <li>ریلز و استوری‌های جذاب برای شبکه‌های اجتماعی</li>
+                <li>ویدئوهای صنعتی و موشن گرافیک</li>
+                <li>CGI و انیمیشن سه‌بعدی محصولات</li>
+            </ul>
+
+            <h4>طراحی کاتالوگ</h4>
+            <ul>
+                <li><strong>نسخه چاپی:</strong> کاتالوگ حرفه‌ای برای نمایشگاه‌ها و ارائه به مشتریان</li>
+                <li><strong>نسخه دیجیتال:</strong> کاتالوگ قابل مشاهده در وب‌سایت و موبایل</li>
+                <li><strong>Interactive Catalog:</strong> کاتالوگ تعاملی با قابلیت جستجو و فیلتر</li>
+            </ul>
+
+            <h4>طراحی گرافیک و هویت برند</h4>
+            <ul>
+                <li>طراحی برندبوک کامل (راهنمای هویت بصری برند)</li>
+                <li>طراحی بنرهای تبلیغاتی برای سایت و شبکه‌های اجتماعی</li>
+                <li>طراحی استند نمایشگاهی و بیلبورد</li>
+                <li>طراحی کمپین‌های تبلیغاتی یکپارچه</li>
+                <li>طراحی گرافیک اختصاصی برای شبکه‌های اجتماعی</li>
+            </ul>
+
+            <h4>تولید محتوای اختصاصی مقالات سایت</h4>
+            <ul>
+                <li>مقالات تخصصی درباره انواع باتری‌ها، تکنولوژی‌های جدید و نگهداری باتری</li>
+                <li>مطالب آموزشی برای مشتریان و کاربران نهایی</li>
+                <li>اخبار صنعت باتری و تحولات آن</li>
+            </ul>
+
+            <div class="highlight">
+                <p><strong>استفاده از پیشرفته‌ترین ابزارهای AI دنیا:</strong> تیم ما با استفاده از جدیدترین فناوری‌های هوش مصنوعی در زمینه تولید تصویر، تولید ویدئو، تدوین، طراحی گرافیک، صداگذاری، نگارش تخصصی، بهینه‌سازی محتوا و تحلیل داده، محتوایی تولید می‌کند که علاوه بر کیفیت بصری بالا، مطابق با استانداردهای روز بازاریابی دیجیتال و هویت برند پگاه باتری خواهد بود.</p>
+            </div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- SECTION 4: فاز چهارم — توسعه اکوسیستم رسانه‌های دیجیتال    -->
+        <!-- ============================================================ -->
+        <div class="section" id="s4">
+            <h2><span class="icon">۴</span> فاز چهارم: توسعه اکوسیستم رسانه‌های دیجیتال</h2>
+            <p>این یک <strong>اکوسیستم کامل رسانه‌های دیجیتال</strong> است که تمام کانال‌های ارتباطی با مشتریان را پوشش می‌دهد.</p>
+
+            <h3>اینستاگرام</h3>
+            <p>استراتژی جامع برای رشد و تعامل در اینستاگرام:</p>
+            <ul>
+                <li><strong>استراتژی:</strong> تدوین استراتژی محتوایی بر اساس اهداف برند</li>
+                <li><strong>تقویم محتوا:</strong> برنامه‌ریزی ماهانه و هفتگی تولید محتوا</li>
+                <li><strong>سناریونویسی:</strong> طراحی سناریوهای جذاب برای ریلز و استوری</li>
+                <li><strong>فیلمبرداری و تولید:</strong> تولید محتوای ویدیویی حرفه‌ای</li>
+                <li><strong>ریلز و استوری:</strong> تولید محتوای کوتاه و جذاب</li>
+                <li><strong>تبلیغات:</strong> مدیریت کمپین‌های تبلیغاتی در اینستاگرام</li>
+                <li><strong>آنالیز و بهینه‌سازی:</strong> تحلیل داده‌ها و بهبود مستمر</li>
+                <li><strong>هشتگ و کمپین:</strong> استراتژی هشتگ‌گذاری و کمپین‌های تعاملی</li>
+                <li><strong>همکاری با اینفلوئنسر:</strong> جذب و همکاری با تولیدکنندگان محتوا</li>
+                <li><strong>UGC:</strong> تشویق کاربران به تولید محتوا</li>
+                <li><strong>Community Management:</strong> پاسخگویی، افزایش تعامل، افزایش فروش و اعتبار برند</li>
+            </ul>
+
+            <h3>لینکدین</h3>
+            <p>لینکدین برای پگاه باتری یک فرصت طلایی برای <strong>بازاریابی B2B</strong> است. اینجا جایی است که:</p>
+            <ul>
+                <li><strong>جذب نمایندگی:</strong> مخاطبان هدف (نمایندگان بالقوه) را جذب می‌کنیم</li>
+                <li><strong>جذب سرمایه‌گذار:</strong> پتانسیل شرکت را به سرمایه‌گذاران نشان می‌دهیم</li>
+                <li><strong>برندسازی صنعتی:</strong> جایگاه پگاه باتری را در صنعت تثبیت می‌کنیم</li>
+                <li><strong>ارتباط با کارخانه‌ها:</strong> ارتباط با صنایع بزرگ و مشتریان B2B</li>
+                <li><strong>همکاری‌های بین‌المللی:</strong> معرفی توانمندی‌ها به بازارهای خارجی</li>
+                <li><strong>جذب نیروی متخصص:</strong> جذب نیروهای فنی و مدیریتی</li>
+                <li><strong>انتشار دستاوردها:</strong> معرفی خطوط تولید، افتخارات و اخبار شرکت</li>
+                <li><strong>مقالات تخصصی:</strong> انتشار محتوای تخصصی و تحلیلی</li>
+            </ul>
+            <p>کاملاً بهینه‌سازی شده، با افزایش رتبه و کمپین‌های هدفمند.</p>
+
+            <h3>دیجی‌کالا</h3>
+            <ul>
+                <li>مدیریت فروش در دیجی‌کالا</li>
+                <li>بهینه‌سازی صفحه محصولات</li>
+                <li>مدیریت تبلیغات در دیجی‌کالا</li>
+                <li>مدیریت نظرات و بازخورد مشتریان</li>
+            </ul>
+
+            <h3>باسلام</h3>
+            <ul>
+                <li>راه‌اندازی فروش در پلتفرم باسلام</li>
+                <li>مدیریت سفارشات و بهینه‌سازی فروش</li>
+            </ul>
+
+            <div class="highlight">
+                <p><strong>نکته کلیدی:</strong> هدف ما فقط اینستاگرام یا لینکدین نیست، بلکه تلاش بر تمام پلتفرم‌های آنلاین و استفاده از ظرفیت آن‌هاست، مثل سپاهان باتری یا اشجع باتری که در اپلیکیشن اسنپ یا مترو و سطح شهر تبلیغات دارد.</p>
+            </div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- SECTION 5: فاز پنجم — استراتژی دیجیتال مارکتینگ و رشد برند  -->
+        <!-- ============================================================ -->
+        <div class="section" id="s5">
+            <h2><span class="icon">۵</span> فاز پنجم: استراتژی دیجیتال مارکتینگ و رشد برند</h2>
+
+            <div class="highlight">
+                <p><strong>ارزش کلیدی این فاز:</strong> ما برای پگاه باتری صرفاً محتوا تولید نمی‌کنیم؛ بلکه یک <strong>سیستم رشد مستمر، داده‌محور و قابل اندازه‌گیری</strong> برای افزایش آگاهی از برند، توسعه شبکه نمایندگان و رشد فروش طراحی و اجرا می‌کنیم.</p>
+            </div>
+
+            <h3>۱. تدوین استراتژی جامع دیجیتال مارکتینگ</h3>
+            <ul>
+                <li>تدوین نقشه‌راه یک‌ساله دیجیتال مارکتینگ</li>
+                <li>تعیین اهداف SMART (مشخص، قابل اندازه‌گیری، قابل دستیابی، مرتبط، زمان‌بندی‌شده)</li>
+                <li>تعیین KPIهای کلیدی و روش‌های اندازه‌گیری</li>
+            </ul>
+
+            <h3>۲. تحلیل بازار و شناسایی فرصت‌های رشد</h3>
+            <ul>
+                <li>تحلیل کامل بازار باتری ایران و شناسایی فرصت‌های جدید</li>
+                <li>تحلیل رقبا و پایش مستمر فعالیت‌های آنها</li>
+                <li>شناسایی شکاف‌های بازار و نقاط قوت رقابتی پگاه باتری</li>
+            </ul>
+
+            <h3>۳. طراحی پرسونای مشتری و نقشه سفر مشتری</h3>
+            <ul>
+                <li>طراحی پرسونای دقیق برای مشتریان B2C و B2B</li>
+                <li>نقشه‌برداری از سفر مشتری از اولین تماس تا خرید و خدمات پس از فروش</li>
+                <li>شناسایی نقاط تماس و بهینه‌سازی آنها</li>
+            </ul>
+
+            <h3>۴. برنامه‌ریزی و اجرای کمپین‌های تبلیغاتی</h3>
+            <ul>
+                <li>مدیریت تبلیغات در پلتفرم‌های مختلف (گوگل، اینستاگرام، لینکدین، بله، تلگرام)</li>
+                <li>طراحی کمپین‌های جذب نمایندگی</li>
+                <li>کمپین‌های معرفی محصولات جدید</li>
+                <li>کمپین‌های مناسبتی و برندینگ</li>
+            </ul>
+
+            <h3>۵. بازاریابی محتوایی (Content Marketing)</h3>
+            <ul>
+                <li>تولید محتوای تخصصی و آموزشی برای جذب مخاطب هدف</li>
+                <li>استفاده از محتوا در تمام کانال‌ها (سایت، شبکه‌های اجتماعی، ایمیل)</li>
+                <li>توزیع هوشمند محتوا برای حداکثر تأثیر</li>
+            </ul>
+
+            <h3>۶. ایمیل مارکتینگ و پیامک مارکتینگ</h3>
+            <ul>
+                <li>طراحی و اجرای کمپین‌های ایمیل مارکتینگ برای مشتریان و نمایندگان</li>
+                <li>پیامک‌های اطلاع‌رسانی و یادآوری برای مشتریان</li>
+            </ul>
+
+            <h3>۷. ریتارگتینگ و بازاریابی مجدد</h3>
+            <ul>
+                <li>طراحی کمپین‌های ریتارگتینگ برای بازدیدکنندگانی که خرید نکرده‌اند</li>
+                <li>بازاریابی مجدد برای مشتریان قبلی</li>
+            </ul>
+
+            <h3>۸. تحلیل عملکرد و بهینه‌سازی مستمر</h3>
+            <ul>
+                <li>تحلیل عملکرد کمپین‌ها و بهینه‌سازی مستمر بر اساس داده</li>
+                <li>تست A/B برای بهبود نرخ تبدیل</li>
+                <li>بهینه‌سازی قیف فروش (Sales Funnel)</li>
+            </ul>
+
+            <div class="highlight">
+                <p><strong>تأکید کلیدی:</strong> تمام تصمیمات در این فاز بر پایه <strong>داده و تحلیل</strong> خواهد بود، نه حدس و گمان. ما از داده‌های واقعی برای بهینه‌سازی و رشد استفاده می‌کنیم.</p>
+            </div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- SECTION 6: فاز ششم — تحلیل داده و داشبورد مدیریتی            -->
+        <!-- ============================================================ -->
+        <div class="section" id="s6">
+            <h2><span class="icon">۶</span> فاز ششم: تحلیل داده، مانیتورینگ برند و داشبورد مدیریتی</h2>
+            <p>این فاز مکمل دیجیتال مارکتینگ است.</p>
+
+            <h3>خدمات این فاز</h3>
+            <div class="card-grid">
+                <div class="card"><div class="card-title">📊 داشبورد مدیریتی آنلاین</div><p>داشبورد اختصاصی برای مدیران شرکت با نمایش لحظه‌ای تمام شاخص‌های کلیدی</p></div>
+                <div class="card"><div class="card-title">📈 گزارش لحظه‌ای عملکرد وب‌سایت</div><p>مشاهده ترافیک، نرخ تبدیل، رفتار کاربران و عملکرد صفحات</p></div>
+                <div class="card"><div class="card-title">👤 تحلیل رفتار کاربران</div><p>تحلیل رفتار کاربران در سایت، مسیرهای ورود و خروج</p></div>
+                <div class="card"><div class="card-title">💰 گزارش فروش</div><p>گزارش فروش آنلاین، فروش عمده و عملکرد نمایندگان</p></div>
+                <div class="card"><div class="card-title">📱 تحلیل عملکرد شبکه‌های اجتماعی</div><p>گزارش رشد، تعامل و بازدهی در اینستاگرام، لینکدین و سایر پلتفرم‌ها</p></div>
+                <div class="card"><div class="card-title">🔍 پایش رتبه کلمات کلیدی</div><p>پایش مداوم رتبه سایت در کلمات کلیدی مهم صنعت باتری</p></div>
+                <div class="card"><div class="card-title">📢 تحلیل کمپین‌های تبلیغاتی</div><p>تحلیل دقیق کمپین‌ها و محاسبه بازگشت سرمایه (ROI)</p></div>
+                <div class="card"><div class="card-title">🛡️ مانیتورینگ برند در فضای آنلاین</div><p>پایش نظرات، بازخوردها و ذکر برند در سراسر وب</p></div>
+                <div class="card"><div class="card-title">📋 تحلیل نظرات مشتریان</div><p>تحلیل احساسات و بازخورد مشتریان برای بهبود خدمات</p></div>
+                <div class="card"><div class="card-title">📊 گزارش عملکرد نمایندگان</div><p>گزارش عملکرد نمایندگان بر اساس امتیاز و فروش</p></div>
+                <div class="card"><div class="card-title">🎯 گزارش KPIهای کلیدی</div><p>گزارش شاخص‌های کلیدی شامل ROI، CAC (هزینه جذب مشتری) و LTV (ارزش طول‌عمر مشتری)</p></div>
+                <div class="card"><div class="card-title">📝 گزارش‌های تحلیلی ماهانه و فصلی</div><p>گزارش‌های جامع برای مدیریت به‌همراه تحلیل و پیشنهادات</p></div>
+            </div>
+            <div class="highlight">
+                <p><strong>نتیجه نهایی:</strong> مدیران پگاه باتری با یک نگاه به داشبورد، از وضعیت کامل برند در فضای دیجیتال مطلع می‌شوند و می‌توانند تصمیمات استراتژیک خود را بر اساس داده‌های واقعی اتخاذ کنند.</p>
+            </div>
+        </div>
+
+        <!-- ============================================================ -->
+        <!-- SECTION 7: جمع‌بندی و پیشنهاد همکاری                         -->
+        <!-- ============================================================ -->
+        <div class="section" id="s7">
+            <h2><span class="icon">۷</span> جمع‌بندی و پیشنهاد همکاری</h2>
+
+            <div class="highlight">
+                <p><strong>این همکاری یک پروژه مقطعی نیست.</strong> این یک <strong>همکاری بلندمدت برای توسعه مداوم برند</strong> است.</p>
+            </div>
+
+            <h3>آنچه در این همکاری دریافت می‌کنید</h3>
+            <ul>
+                <li><strong>پشتیبانی فنی کامل:</strong> پشتیبانی ۲۴/۷ از زیرساخت‌های دیجیتال</li>
+                <li><strong>توسعه مستمر:</strong> اضافه شدن قابلیت‌های جدید به‌صورت دوره‌ای</li>
+                <li><strong>بهبود مستمر سئو:</strong> بهینه‌سازی مداوم برای حفظ رتبه‌های برتر</li>
+                <li><strong>اجرای کمپین‌های جدید:</strong> برنامه‌ریزی و اجرای کمپین‌های فصلی و مناسبتی</li>
+                <li><strong>تولید محتوای مستمر:</strong> جریان دائمی محتوای تخصصی و جذاب</li>
+                <li><strong>تحلیل داده‌ها:</strong> تحلیل مستمر داده‌ها و ارائه بینش‌های جدید</li>
+                <li><strong>مشاوره راهبردی:</strong> ارائه مشاوره برای تصمیمات استراتژیک</li>
+            </ul>
+
+            <h3>پیشنهاد همکاری</h3>
+            <div class="table-wrapper">
+                <table>
+                    <tr><th>عنوان</th><th>مشخصات</th></tr>
+                    <tr><td><strong>نوع همکاری</strong></td><td>پروژه تحول دیجیتال جامع با پشتیبانی بلندمدت</td></tr>
+                    <tr><td><strong>تعداد فازها</strong></td><td>۶ فاز اصلی (قابل اجرای مرحله‌ای)</td></tr>
+                    <tr><td><strong>حوزه تخصصی</strong></td><td>طراحی سایت، فروشگاه آنلاین، هوش مصنوعی، اتوماسیون، تولید محتوا، شبکه‌های اجتماعی، دیجیتال مارکتینگ، تحلیل داده</td></tr>
+                    <tr><td><strong>نحوه همکاری</strong></td><td>پروژه‌ای با قابلیت تمدید و همکاری بلندمدت</td></tr>
+                </table>
+            </div>
+
+            <h3>چرا تیم Code Packs؟</h3>
+            <ul>
+                <li><strong>نگاه سیستمی:</strong> ما به پروژه به‌عنوان یک اکوسیستم کامل نگاه می‌کنیم، نه مجموعه‌ای از کارهای جداگانه</li>
+                <li><strong>تخصص ترکیبی:</strong> تیمی متشکل از متخصصان طراحی، برنامه‌نویسی، هوش مصنوعی، تولید محتوا و دیجیتال مارکتینگ</li>
+                <li><strong>هماهنگی کامل:</strong> اعضای تیم پیش‌تر در پروژه‌های مشابه با یکدیگر همکاری داشته‌اند</li>
+                <li><strong>تعهد به تحول دیجیتال:</strong> به این حوزه عشق می‌ورزیم و فراتر از یک پروژه، به دنبال ساختن آینده‌ای هوشمند برای برندها هستیم</li>
+            </ul>
+
+            <p style="text-align: center; margin-top: 28px; font-size: 18px; font-weight: 700; color: var(--primary);">ما آماده‌ایم تا پگاه باتری را به یک برند دیجیتال پیشرو در صنعت باتری ایران تبدیل کنیم. مشتاق همکاری با شما هستیم.</p>
+        </div>
+
+        <!-- ===== صفحه پایانی ===== -->
+        <div class="final-cta">
+            <h2>آماده‌ایم تا<br><span>پگاه باتری</span><br>را به برند دیجیتال پیشرو تبدیل کنیم</h2>
+            <p>با هم اکوسیستمی هوشمند برای رشد مستمر برند طراحی و اجرا می‌کنیم.</p>
+            <a href="https://wa.me/989196509802" target="_blank" class="btn-start">🚀 درخواست جلسه</a>
+        </div>
+
+    </div>
+
+    <div class="footer">
+        <p><span class="brand">پروپوزال تحول دیجیتال پگاه باتری</span> | تیم Code Packs | تیر ۱۴۰۵</p>
+        <p style="margin-top: 6px; color: var(--accent); font-weight: 500;">تیم تخصصی دیجیتال مارکتینگ هوشمند — توسعه اکوسیستم دیجیتال برند</p>
+    </div>
+
+    <script>
+        // ---- نوار پیشرفت ----
+        window.addEventListener('scroll', function() {
+            var scrollTop = window.scrollY;
+            var docHeight = document.documentElement.scrollHeight - window.innerHeight;
+            var progress = (scrollTop / docHeight) * 100;
+            document.getElementById('progress-bar').style.width = progress + '%';
+        });
+
+        // ---- منوی کناری ----
+        var sidebarLinks = document.querySelectorAll('.sidebar a');
+        var sections = document.querySelectorAll('.section');
+        window.addEventListener('scroll', function() {
+            var current = '';
+            sections.forEach(function(sec, i) {
+                var rect = sec.getBoundingClientRect();
+                if (rect.top <= 150) current = '#s' + (i);
+            });
+            sidebarLinks.forEach(function(a) {
+                a.classList.toggle('active', a.getAttribute('href') === current);
+            });
+        });
+
+        // ---- انیمیشن اسکرول ----
+        var sectionObserver = new IntersectionObserver(function(entries) {
+            entries.forEach(function(entry) {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1 });
+        sections.forEach(function(s) { sectionObserver.observe(s); });
+
+        // ---- اسکرول نرم ----
+        document.querySelectorAll('a[href^="#"]').forEach(function(a) {
+            a.addEventListener('click', function(e) {
+                e.preventDefault();
+                var target = document.querySelector(this.getAttribute('href'));
+                if (target) target.scrollIntoView({ behavior: 'smooth' });
+            });
+        });
+
+        // ---- دارک‌مود ----
+        const toggle = document.getElementById('themeToggle');
+        const html = document.documentElement;
+        const saved = localStorage.getItem('theme') || 'light';
+        if (saved === 'dark') {
+            html.setAttribute('data-theme', 'dark');
+            toggle.textContent = '☀️';
+        }
+        toggle.addEventListener('click', function() {
+            const isDark = html.getAttribute('data-theme') === 'dark';
+            const next = isDark ? 'light' : 'dark';
+            html.setAttribute('data-theme', next);
+            localStorage.setItem('theme', next);
+            toggle.textContent = next === 'dark' ? '☀️' : '🌙';
+        });
+
+        // ---- اشتراک‌گذاری لینک ----
+        function shareLink() {
+            const url = window.location.href;
+            if (navigator.share) {
+                navigator.share({ title: document.title, url: url }).catch(function() {});
+            } else {
+                try {
+                    navigator.clipboard.writeText(url).then(function() {
+                        alert('✅ لینک با موفقیت کپی شد!');
+                    }).catch(function() {
+                        prompt('لینک را کپی کنید:', url);
+                    });
+                } catch (e) {
+                    prompt('لینک را کپی کنید:', url);
+                }
+            }
+        }
+    </script>
+
+</body>
+</html>
